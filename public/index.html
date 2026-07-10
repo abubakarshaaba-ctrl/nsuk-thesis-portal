@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSUK Thesis Topic Portal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <img class="logo-crest" src="assets/logo.png" alt="Nasarawa State University logo">
+  <div class="header-text">
+    <h1>Nasarawa State University, Keffi</h1>
+    <p>Knowledge for Development &mdash; Thesis Topic Submission Portal</p>
+  </div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat-card">
+      <span class="stat-number" id="statSubmitted">&mdash;</span>
+      <span class="stat-label">Topics Submitted</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="statApproved">&mdash;</span>
+      <span class="stat-label">Approved</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="statSupervisors">&mdash;</span>
+      <span class="stat-label">Supervisors Assigned</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="submit">Submit Thesis Topic</button>
+    <button class="tab-btn" data-tab="check">Check Status</button>
+  </div>
+
+  <section id="submit" class="panel active">
+    <h2>Submit Your Thesis Topic</h2>
+    <p class="hint">Fill in your details below. No login is required. If you submit again with the same registration number before your topic is approved, it will update your previous entry.</p>
+
+    <form id="submitForm">
+      <label for="surname">Surname *</label>
+      <input type="text" id="surname" required>
+
+      <label for="firstName">First Name *</label>
+      <input type="text" id="firstName" required>
+
+      <label for="otherName">Other Name</label>
+      <input type="text" id="otherName">
+
+      <label for="regNumber">Registration Number *</label>
+      <input type="text" id="regNumber" placeholder="e.g. NSU/CS/2020/001" required>
+
+      <label for="thesisTopic">Thesis Topic *</label>
+      <textarea id="thesisTopic" required></textarea>
+
+      <button type="submit" class="primary">Submit Thesis Topic</button>
+      <div id="submitMessage" class="message"></div>
+    </form>
+  </section>
+
+  <section id="check" class="panel">
+    <h2>Check Thesis Status</h2>
+    <p class="hint">Enter your registration number to see your thesis topic status and assigned supervisor.</p>
+
+    <form id="checkForm">
+      <label for="checkRegNumber">Registration Number *</label>
+      <input type="text" id="checkRegNumber" placeholder="e.g. NSU/CS/2020/001" required>
+      <button type="submit" class="primary">Check Status</button>
+      <div id="checkMessage" class="message"></div>
+    </form>
+
+    <div id="statusCard" class="status-card">
+      <div class="status-row"><span>Name</span><span id="scName"></span></div>
+      <div class="status-row"><span>Registration Number</span><span id="scReg"></span></div>
+      <div class="status-row"><span>Thesis Topic</span><span id="scTopic"></span></div>
+      <div class="status-row"><span>Status</span><span id="scStatus"></span></div>
+      <div class="status-row"><span>Supervisor</span><span id="scSupervisor"></span></div>
+      <div class="status-row"><span>Supervisor's Phone</span><span id="scPhone"></span></div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; <span id="year"></span> Nasarawa State University, Keffi</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
