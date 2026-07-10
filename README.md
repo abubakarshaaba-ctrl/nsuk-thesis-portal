@@ -3,9 +3,14 @@
 A simple web platform for students to submit thesis topics and check their status, and for
 the department to manage supervisor assignments, approvals, and export records to Excel.
 
+Repo: https://github.com/abubakarshaaba-ctrl/nsuk-thesis-portal
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abubakarshaaba-ctrl/nsuk-thesis-portal)
+
 ## Features
 
 - **Student side (no login):**
+  - Live stat cards: total topics submitted, approved count, supervisors assigned.
   - Submit surname, first name, other name, registration number, and thesis topic.
   - Resubmitting with the same registration number updates the previous entry, as long as it
     has not yet been approved.
@@ -77,17 +82,31 @@ db/schema.sql        Table definition (created automatically on startup)
    - `http://localhost:3000/` — student submission & status check
    - `http://localhost:3000/admin.html` — admin management panel
 
-## Deploying
+## Deploying (public URL)
 
-This is a standard Node.js + Express app, deployable to Render, Railway, Fly.io, or any
-Node host:
+**Why not GitHub Pages?** GitHub Pages only serves static HTML/CSS/JS — it cannot run the
+Node.js server or connect to PostgreSQL that this app needs to actually save submissions. The
+code lives on GitHub either way; a small host is needed to *run* it.
 
-1. Push this project to a Git repository.
-2. Create a new **Web Service** on your host, connect the repo.
-3. Build command: `npm install`. Start command: `npm start`.
-4. Add the `DATABASE_URL` (and `DB_SSL=true`) environment variables pointing at your hosted
-   Postgres instance.
-5. Deploy. The app creates its own database table on first boot.
+This repo includes a [render.yaml](render.yaml) Blueprint, so deploying is one click:
+
+1. Click the **Deploy to Render** button at the top of this README.
+2. Sign in to Render with your GitHub account (free, no credit card required for the free
+   tier) and approve access to the `nsuk-thesis-portal` repo.
+3. Render provisions both the free web service and a free PostgreSQL database automatically,
+   wires up `DATABASE_URL`/`DB_SSL` for you, and gives you a public URL like
+   `https://nsuk-thesis-portal.onrender.com`.
+4. The database table is created automatically the first time the app boots.
+
+Note: Render's free web service spins down after inactivity, so the first request after a
+quiet period takes ~30-50 seconds to wake up.
+
+Alternatively, deploy manually to Render, Railway, Fly.io, or any Node host:
+
+1. Create a new **Web Service**, connect the GitHub repo.
+2. Build command: `npm install`. Start command: `npm start`.
+3. Add `DATABASE_URL` (and `DB_SSL=true`) environment variables pointing at your Postgres
+   instance.
 
 ## Customizing the branding
 
