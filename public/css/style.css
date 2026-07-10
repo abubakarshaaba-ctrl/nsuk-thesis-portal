@@ -51,6 +51,12 @@ header.site-header {
   color: var(--gold-light);
 }
 
+.header-text p.institute-name {
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
 main {
   max-width: 880px;
   margin: 0 auto;

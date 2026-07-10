@@ -93,9 +93,10 @@ This repo includes a [render.yaml](render.yaml) Blueprint, so deploying is one c
 1. Click the **Deploy to Render** button at the top of this README.
 2. Sign in to Render with your GitHub account (free, no credit card required for the free
    tier) and approve access to the `nsuk-thesis-portal` repo.
-3. Render provisions both the free web service and a free PostgreSQL database automatically,
-   wires up `DATABASE_URL`/`DB_SSL` for you, and gives you a public URL like
-   `https://nsuk-thesis-portal.onrender.com`.
+3. Render provisions both the free web service (named `ghidi` in [render.yaml](render.yaml))
+   and a free PostgreSQL database automatically, wires up `DATABASE_URL`/`DB_SSL` for you, and
+   gives you a public URL: `https://ghidi.onrender.com` (if that exact name is already taken
+   on Render, it will assign a close variant such as `ghidi-1`).
 4. The database table is created automatically the first time the app boots.
 
 Note: Render's free web service spins down after inactivity, so the first request after a

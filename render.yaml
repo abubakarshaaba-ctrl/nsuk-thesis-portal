@@ -6,7 +6,7 @@ databases:
 
 services:
   - type: web
-    name: nsuk-thesis-portal
+    name: ghidi
     runtime: node
     plan: free
     buildCommand: npm install
