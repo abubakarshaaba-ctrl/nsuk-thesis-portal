@@ -1,5 +1,5 @@
 {
-  "name": "nsuk-thesis-portal",
+  "name": "ghidi",
   "version": "1.0.0",
   "description": "Student thesis topic collection portal with admin management and XLS export",
   "main": "server/index.js",

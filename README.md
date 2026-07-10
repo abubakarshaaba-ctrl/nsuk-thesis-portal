@@ -3,9 +3,9 @@
 A simple web platform for students to submit thesis topics and check their status, and for
 the department to manage supervisor assignments, approvals, and export records to Excel.
 
-Repo: https://github.com/abubakarshaaba-ctrl/nsuk-thesis-portal
+Repo: https://github.com/abubakarshaaba-ctrl/ghidi
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abubakarshaaba-ctrl/nsuk-thesis-portal)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abubakarshaaba-ctrl/ghidi)
 
 ## Features
 
@@ -92,7 +92,7 @@ This repo includes a [render.yaml](render.yaml) Blueprint, so deploying is one c
 
 1. Click the **Deploy to Render** button at the top of this README.
 2. Sign in to Render with your GitHub account (free, no credit card required for the free
-   tier) and approve access to the `nsuk-thesis-portal` repo.
+   tier) and approve access to the `ghidi` repo.
 3. Render provisions both the free web service (named `ghidi` in [render.yaml](render.yaml))
    and a free PostgreSQL database automatically, wires up `DATABASE_URL`/`DB_SSL` for you, and
    gives you a public URL: `https://ghidi.onrender.com` (if that exact name is already taken
