@@ -22,6 +22,7 @@ Repo: https://github.com/abubakarshaaba-ctrl/ghidi
   - Approve / un-approve a thesis topic.
   - Delete a record.
   - Export all records to an `.xlsx` file.
+  - Import an edited `.xlsx` export to update existing records by registration number.
 
 ## ⚠️ Security note
 
@@ -41,7 +42,7 @@ server/
   db.js            PostgreSQL connection + schema bootstrap
   routes/
     public.js      Student-facing endpoints (submit, check status)
-    admin.js        Admin endpoints (list, update, delete, export xlsx)
+    admin.js        Admin endpoints (list, update, delete, export/import xlsx)
 public/
   index.html        Student page (submit / check status)
   admin.html         Admin page (manage records)

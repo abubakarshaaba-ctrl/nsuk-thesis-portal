@@ -3,6 +3,9 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const tableBody = document.getElementById("tableBody");
 const countLabel = document.getElementById("countLabel");
 const searchInput = document.getElementById("search");
+const importFile = document.getElementById("importFile");
+const importBtn = document.getElementById("importBtn");
+const importMessage = document.getElementById("importMessage");
 
 function escapeHtml(str) {
   const div = document.createElement("div");
@@ -32,6 +35,11 @@ function rowHtml(r) {
       </td>
     </tr>
   `;
+}
+
+function showImportMessage(type, text) {
+  importMessage.className = `message ${type}`;
+  importMessage.textContent = text;
 }
 
 async function loadTheses(query = "") {
@@ -94,6 +102,47 @@ tableBody.addEventListener("click", async (e) => {
 document.getElementById("refreshBtn").addEventListener("click", () => loadTheses(searchInput.value.trim()));
 document.getElementById("exportBtn").addEventListener("click", () => {
   window.location.href = "/api/admin/export";
+});
+
+importBtn.addEventListener("click", async () => {
+  const file = importFile.files[0];
+  if (!file) {
+    showImportMessage("error", "Select an .xlsx file to import.");
+    return;
+  }
+
+  importBtn.disabled = true;
+  showImportMessage("success", "Importing workbook...");
+
+  try {
+    const res = await fetch("/api/admin/import", {
+      method: "POST",
+      headers: {
+        "Content-Type": file.type || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      },
+      body: await file.arrayBuffer(),
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error((data.errors || ["Import failed."]).join(" "));
+    }
+
+    const skippedText = data.skipped
+      ? ` ${data.skipped} row${data.skipped === 1 ? "" : "s"} skipped.`
+      : "";
+    const detailText = data.skippedRows && data.skippedRows.length
+      ? ` First skipped row: ${data.skippedRows[0].row} (${data.skippedRows[0].reason})`
+      : "";
+
+    showImportMessage("success", `${data.message}${skippedText}${detailText}`);
+    importFile.value = "";
+    await loadTheses(searchInput.value.trim());
+  } catch (err) {
+    showImportMessage("error", err.message || "Import failed.");
+  } finally {
+    importBtn.disabled = false;
+  }
 });
 
 let searchTimer;

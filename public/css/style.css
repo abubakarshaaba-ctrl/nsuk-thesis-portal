@@ -294,6 +294,11 @@ table.admin-table input, table.admin-table select {
 
 .toolbar input[type="text"] { max-width: 280px; }
 
+.toolbar input[type="file"] {
+  max-width: 240px;
+  font-size: 0.85rem;
+}
+
 button.secondary {
   background: var(--gold);
   color: #4a3900;

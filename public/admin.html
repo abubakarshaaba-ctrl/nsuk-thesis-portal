@@ -22,8 +22,11 @@
     <input type="text" id="search" placeholder="Search by name or registration number">
     <button class="secondary" id="refreshBtn">Refresh</button>
     <button class="secondary" id="exportBtn">Export to Excel (.xlsx)</button>
+    <input type="file" id="importFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <button class="secondary" id="importBtn">Import Excel Update</button>
     <span id="countLabel" class="hint"></span>
   </div>
+  <div id="importMessage" class="message"></div>
 
   <div class="table-wrap">
     <table class="admin-table">
